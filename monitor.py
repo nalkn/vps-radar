@@ -101,4 +101,4 @@ if __name__ == "__main__":
     print(f"[*] Starting monitoring... ({NTFY_TOPIC})")
     ensure_browser()
     while True:
-        time.sleep(15 if check_website() else CHECK_INTERVAL)
+        time.sleep(15 * 5 if check_website() else CHECK_INTERVAL)
