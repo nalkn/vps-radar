@@ -31,7 +31,7 @@ def send_notification(message):
                 "Title": "OVH Vps-2027 Model1 Available",
                 "Priority": "high",
                 "Tags": "computer,tada",
-                "Click": "https://www.ovhcloud.com/en-ie/vps/configurator/?planCode=vps-2027-model1&"
+                "Click": "https://www.ovhcloud.com/fr/vps/configurator/?planCode=vps-2027-model1&"
             }
         )
         print("[+] Notification sended")
