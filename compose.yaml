@@ -1,0 +1,4 @@
+services:
+  vps-radar:
+    build: .
+    restart: unless-stopped
