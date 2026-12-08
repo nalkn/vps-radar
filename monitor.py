@@ -4,10 +4,14 @@ from playwright.sync_api import sync_playwright
 # --- CONFIGURATION ---
 URL = "https://vps-in-stock.ovh/"
 TARGET_MODEL = "vps-2027-model1"
-IGNORE_HORS_FR = True
-ONLY_FRANCE_DC = False
-FR_DC_PREFIXES = ("gra", "sbg")  # ("gra", "sbg", "rbx", "par", "eu-west-par", "eu-west-gra", "eu-west-sbg", "eu-west-rbx")
-
+IGNORE_OUT_FR = True
+ONLY_FRANCE_DC = True
+FR_DC_PREFIXES = (
+    "eu-west-gra", # Gravelines, France 
+    "eu-west-sbg", # Strasbourg, France
+    "eu-west-eri", # London, UK
+    "eu-west-lim"  # Limburg, Germany
+)
 NTFY_TOPIC = "bazertyfvbnjk876-54678bcd"
 CHECK_INTERVAL = 30
 # ---------------------
@@ -73,7 +77,7 @@ def check_website():
                 cmd_fr = ("Commander" in status or "Order" in status) and not hors_fr
                 in_fr = code.startswith(FR_DC_PREFIXES)
 
-                if (IGNORE_HORS_FR and not cmd_fr) or (ONLY_FRANCE_DC and not in_fr):
+                if (IGNORE_OUT_FR and not cmd_fr) or (ONLY_FRANCE_DC and not in_fr):
                     continue
 
                 tag = "[FR]" if in_fr else ("[COMMANDABLE FR]" if cmd_fr else "[HORS FR]")
