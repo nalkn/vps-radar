@@ -20,15 +20,15 @@ def ensure_browser():
         print("[*] Installing chromium...")
         subprocess.run([sys.executable, "-m", "playwright", "install", "chromium"], check=True)
 
-def notify(title, msg, urgent=False):
+def notify(title, msg):
     try:
         requests.post(
             f"https://ntfy.sh/{NTFY_TOPIC}",
             data=msg.encode("utf-8"),
             headers={
                 "Title": title,
-                "Priority": "urgent" if urgent else "default",
-                "Tags": "rotating_light,fr,computer" if urgent else "warning,computer",
+                "Priority": "high",
+                "Tags": "computer,tada",
                 "Click": f"https://www.ovhcloud.com/fr/vps/configurator/?planCode={TARGET_MODEL}&",
             },
         )
@@ -83,13 +83,12 @@ def check_website():
                 print("[*] Aucun stock retenu")
                 return False
 
-            urgent = any(cmd for cmd, _ in results)
+            has_cmd_fr = any(cmd for cmd, _ in results)
             details = "\n".join(desc for _, desc in results)
             print(f"[+] Match found:\n{details}")
             notify(
-                "DISPO COMMANDABLE (FR) : OVH VPS-1 2027 !" if urgent else "OVH VPS-1 2027 Dispo (Hors FR)",
+                "DISPO COMMANDABLE (FR) : OVH VPS-1 2027 !" if has_cmd_fr else "OVH VPS-1 2027 Dispo (Hors FR)",
                 f"Disponibilité VPS-1 2027 :\n{details}\n\n{URL}",
-                urgent,
             )
             return True
         except Exception as e:
@@ -102,4 +101,4 @@ if __name__ == "__main__":
     print(f"[*] Starting monitoring... ({NTFY_TOPIC})")
     ensure_browser()
     while True:
-        time.sleep(300 if check_website() else CHECK_INTERVAL)
+        time.sleep(15 if check_website() else CHECK_INTERVAL)
